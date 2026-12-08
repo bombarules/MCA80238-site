@@ -13,4 +13,4 @@ Events move indoors to The Cube, including wine tastings and educational movie l
 
 Sponsorships are available for most MCA events. [Learn about sponsorships](/programs/sponsorships) · [Event rules](/programs/event-rules)
 
-<div class="btn-row"><a class="btn btn-primary" href="/mca-calendar">See the calendar</a><a class="btn btn-green" href="/programs/signature-events">Signature Events</a></div>
+<div class="btn-row"><a class="btn btn-primary" href="/mca-calendar">See the calendar</a><a class="btn btn-blue" href="/programs/signature-events">Signature Events</a></div>

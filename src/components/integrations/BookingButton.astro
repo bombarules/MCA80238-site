@@ -5,5 +5,5 @@ interface Props { label?: string }
 const { label = 'Schedule a walkthrough' } = Astro.props;
 ---
 {integrations.bookingsUrl && (
-  <a class="btn btn-green" href={integrations.bookingsUrl} target="_blank" rel="noopener">{label}</a>
+  <a class="btn btn-blue" href={integrations.bookingsUrl} target="_blank" rel="noopener">{label}</a>
 )}

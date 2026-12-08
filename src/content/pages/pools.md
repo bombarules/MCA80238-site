@@ -9,7 +9,7 @@ Every pool is open to the public and staffed with certified lifeguards, and our 
 
 Pools generally open Memorial Day weekend and close for the season on Labor Day.
 
-<div class="btn-row"><a class="btn btn-primary" href="/pool-status">Check pool status</a><a class="btn btn-green" href="/pools/aquatic-centers/entry-fees">Entry fees</a></div>
+<div class="btn-row"><a class="btn btn-primary" href="/pool-status">Check pool status</a><a class="btn btn-blue" href="/pools/aquatic-centers/entry-fees">Entry fees</a></div>
 
 ## Helpful links
 - [Center Rules (PDF)](https://www.mca80238.com/s/PoolRuleswithsidelogo.pdf)
