@@ -1,0 +1,57 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Preview at https://<owner>.github.io/<repo>/ by default.
+      # For the real domain, set repository variables SITE_URL=https://www.mca80238.com and BASE_PATH=/
+      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
+      BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}
+      # Integration settings come from repository variables (Settings > Secrets and variables > Actions > Variables).
+      PUBLIC_TRIPLESEAT_EMBED_SRC: ${{ vars.PUBLIC_TRIPLESEAT_EMBED_SRC }}
+      PUBLIC_TRIPLESEAT_FORM_URL: ${{ vars.PUBLIC_TRIPLESEAT_FORM_URL }}
+      PUBLIC_BOOKINGS_URL: ${{ vars.PUBLIC_BOOKINGS_URL }}
+      PUBLIC_CALENDAR_EMBED_URL: ${{ vars.PUBLIC_CALENDAR_EMBED_URL }}
+      PUBLIC_NEWSLETTER_ACTION: ${{ vars.PUBLIC_NEWSLETTER_ACTION }}
+      PUBLIC_NEWSLETTER_EMAIL_FIELD: ${{ vars.PUBLIC_NEWSLETTER_EMAIL_FIELD }}
+      PUBLIC_POOL_STATUS_EMBED_URL: ${{ vars.PUBLIC_POOL_STATUS_EMBED_URL }}
+      PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.PUBLIC_PLAUSIBLE_DOMAIN }}
+      PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
+      PUBLIC_SHOW_DRAFT_NOTES: ${{ vars.PUBLIC_SHOW_DRAFT_NOTES || 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

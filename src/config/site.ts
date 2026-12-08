@@ -159,3 +159,10 @@ export function sectionFor(path: string): NavSection | undefined {
   const p = path.replace(/\/$/, '') || '/';
   return nav.find((s) => s.href === p || s.items.some((i) => !i.external && i.href === p));
 }
+
+/** The current page's path without the deploy sub-folder (e.g. "/MCA80238-site/parks/" -> "/parks"). */
+export function pagePath(pathname: string): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const p = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+  return p.replace(/\/$/, '') || '/';
+}

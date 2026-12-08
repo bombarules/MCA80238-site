@@ -9,7 +9,7 @@ import Page from '../layouts/Page.astro';
     window.addEventListener('DOMContentLoaded', () => {
       if (window.PagefindUI) {
         const q = new URLSearchParams(location.search).get('q');
-        const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+        const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false, baseUrl: document.documentElement.dataset.base || '/' });
         if (q) ui.triggerSearch(q);
       } else {
         document.getElementById('search').textContent = 'Search is available on the published site.';

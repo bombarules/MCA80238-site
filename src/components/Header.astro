@@ -1,6 +1,6 @@
 ---
-import { nav, utilityLinks, site, sectionFor } from '../config/site';
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+import { nav, utilityLinks, site, sectionFor, pagePath } from '../config/site';
+const path = pagePath(Astro.url.pathname);
 const current = sectionFor(path);
 ---
 <div class="utility">

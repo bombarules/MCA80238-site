@@ -1,9 +1,9 @@
 ---
 import Base from './Base.astro';
-import { sectionFor } from '../config/site';
+import { sectionFor, pagePath } from '../config/site';
 interface Props { title: string; description?: string; lead?: string; heroImage?: string; draft?: boolean; sidebar?: boolean }
 const { title, description, lead, heroImage, draft = false, sidebar = true } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = pagePath(Astro.url.pathname);
 const section = sectionFor(path);
 const showDraftNote = draft && (import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFT_NOTES === 'true');
 ---
