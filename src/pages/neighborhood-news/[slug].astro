@@ -1,0 +1,16 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+export async function getStaticPaths() {
+  const all = await getCollection('news');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const date = d.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Page title={d.title} lead={date} draft={d.draft} sidebar={false}>
+  <Content />
+  <p style="margin-top:2rem"><a href="/neighborhood-news">← All news</a></p>
+</Page>

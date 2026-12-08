@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import TripleseatForm from '../../components/integrations/TripleseatForm.astro';
+import BookingButton from '../../components/integrations/BookingButton.astro';
+export async function getStaticPaths() {
+  const all = await getCollection('facilities');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const isCube = entry.id === 'the-cube';
+---
+<Page title={d.title} lead={d.summary} draft={d.draft}>
+  <p><span class="tag">{d.type}</span></p>
+  {d.address && <p><strong>Location:</strong> <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.address + ', Denver, CO 80238')}`} target="_blank" rel="noopener">{d.address}</a></p>}
+  <Content />
+  {isCube ? (
+    <>
+      <div class="btn-row"><a class="btn btn-primary" href="#request">Request a quote</a><BookingButton /></div>
+      <div style="margin-top:2rem"><TripleseatForm heading="Request a quote for The Cube" intro="Tell us your date, group size and event type and our events team will follow up." /></div>
+    </>
+  ) : d.reservable && (
+    <div class="btn-row"><a class="btn btn-primary" href="/parks/reserve-a-facility">Reserve this space</a></div>
+  )}
+  <p style="margin-top:2rem"><a href="/facilities">All facilities</a> · <a href="/parks/map">Parks Map</a></p>
+</Page>

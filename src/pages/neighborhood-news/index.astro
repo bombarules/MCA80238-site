@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+const posts = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Page title="Neighborhood News" lead="What's happening in Central Park.">
+  <div class="grid">
+    {posts.map((p) => (
+      <article class="card news-card">
+        <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+        <h3><a href={`/neighborhood-news/${p.id}`}>{p.data.title}</a></h3>
+        {p.data.summary && <p>{p.data.summary}</p>}
+      </article>
+    ))}
+  </div>
+</Page>

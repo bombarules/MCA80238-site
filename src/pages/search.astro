@@ -1,0 +1,19 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Search" lead="Search every page of the MCA site." sidebar={false}>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <div id="search"></div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) {
+        const q = new URLSearchParams(location.search).get('q');
+        const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+        if (q) ui.triggerSearch(q);
+      } else {
+        document.getElementById('search').textContent = 'Search is available on the published site.';
+      }
+    });
+  </script>
+</Page>

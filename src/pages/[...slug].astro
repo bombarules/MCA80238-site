@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import TripleseatForm from '../components/integrations/TripleseatForm.astro';
+import BookingButton from '../components/integrations/BookingButton.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Page title={d.title} lead={d.lead} description={d.description} heroImage={d.heroImage} draft={d.draft} sidebar={d.sidebar}>
+  <Content />
+  {d.bookings && <div class="btn-row"><BookingButton /></div>}
+  {d.tripleseat && <div style="margin-top:2rem"><TripleseatForm /></div>}
+</Page>

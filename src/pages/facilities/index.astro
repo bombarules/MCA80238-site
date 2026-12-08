@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+const all = (await getCollection('facilities')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const types = [...new Set(all.map((f) => f.data.type))];
+---
+<Page title="Facilities" lead="Pools, parks, fields and event spaces managed by the MCA.">
+  <p>Looking to book one? See <a href="/parks/reserve-a-facility">Reserve a Park</a> or <a href="/facilities/the-cube">The Cube</a>.</p>
+  {types.map((t) => (
+    <>
+      <h2>{t}s</h2>
+      <div class="grid">
+        {all.filter((f) => f.data.type === t).map((f) => (
+          <a class="tile" href={`/facilities/${f.id}`}>
+            <strong>{f.data.title}</strong>
+            {f.data.summary && <span>{f.data.summary}</span>}
+            {f.data.reservable && <span class="tag">Reservable</span>}
+          </a>
+        ))}
+      </div>
+    </>
+  ))}
+</Page>

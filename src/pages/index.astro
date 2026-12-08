@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CalendarEmbed from '../components/integrations/CalendarEmbed.astro';
+import { site, sponsors } from '../config/site';
+import { homeHero, quickActions } from '../config/home';
+const news = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Base description="The Central Park Master Community Association runs the parks, pools, programs and community services of Denver's Central Park neighborhood (80238).">
+  <section class="home-hero">
+    <div class="container">
+      <span class="eyebrow">{homeHero.eyebrow}</span>
+      <h1>{homeHero.title}</h1>
+      <p>{homeHero.text}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={homeHero.primary.href}>{homeHero.primary.label}</a>
+        <a class="btn btn-ghost" href={homeHero.secondary.href}>{homeHero.secondary.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container quick" aria-labelledby="quick-h">
+    <h2 id="quick-h" class="visually-hidden">What can we help you with?</h2>
+    <div class="grid">
+      {quickActions.map((q) => (
+        <a class="tile" href={q.href} target={q.external ? '_blank' : undefined} rel={q.external ? 'noopener' : undefined}>
+          <span aria-hidden="true" style="font-size:1.6rem">{q.icon}</span>
+          <strong class={q.external ? 'ext' : undefined}>{q.label}</strong>
+          <span>{q.text}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;background:var(--sky-100)">
+        <div style="max-width:42rem">
+          <h2 style="margin-top:0">Resident Resources</h2>
+          <p style="margin:0">Need more information about MCA Assessments, Sub-association Contact Info, or Buying &amp; Selling Property? Find all this and more in our Resources area.</p>
+        </div>
+        <a class="btn btn-green" href="/resource-directory">Resource Directory</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>Upcoming MCA Events</h2><p>What to do in Central Park</p></div>
+        <a class="btn btn-green" href="/mca-calendar">Full Calendar</a>
+      </div>
+      <CalendarEmbed height={520} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>Neighborhood News</h2><p>What's happening in Central Park</p></div>
+        <a href="/neighborhood-news">All news →</a>
+      </div>
+      <div class="grid">
+        {news.map((p) => (
+          <article class="card news-card">
+            <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+            <h3><a href={`/neighborhood-news/${p.id}`}>{p.data.title}</a></h3>
+            {p.data.summary && <p>{p.data.summary}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head"><div><h2>Our Sponsors</h2><p>Thank you for supporting Central Park events. <a href="/programs/sponsorships">Become a sponsor</a>.</p></div></div>
+      <ul class="sponsors">
+        {sponsors.map((s) => <li><a href={s.href} target="_blank" rel="noopener sponsored">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

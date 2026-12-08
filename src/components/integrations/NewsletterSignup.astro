@@ -1,0 +1,15 @@
+---
+// Footer "Subscribe" box. Set PUBLIC_NEWSLETTER_ACTION to your email provider's form URL
+// (Mailchimp, Constant Contact, etc.) and it posts there. Until then it links to the contact page.
+import { integrations } from '../../config/integrations';
+const { newsletterAction, newsletterEmailField } = integrations;
+---
+{newsletterAction ? (
+  <form class="subscribe" action={newsletterAction} method="post" target="_blank">
+    <label class="visually-hidden" for="nl-email">Email address</label>
+    <input id="nl-email" type="email" name={newsletterEmailField} placeholder="Your email" required autocomplete="email" />
+    <button class="btn btn-primary" type="submit">Sign up</button>
+  </form>
+) : (
+  <p>Get community news and event updates. <a href="/mca-info/contact-information">Ask to join our email list</a>.</p>
+)}

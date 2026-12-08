@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro';
+import { integrations } from '../config/integrations';
+import { site } from '../config/site';
+---
+<Page title="Pool Status" lead="Check whether each pool is open before you head over." sidebar={false}>
+  {integrations.poolStatusEmbedUrl ? (
+    <iframe class="embed" src={integrations.poolStatusEmbedUrl} title="Pool status" style="height:700px" loading="lazy"></iframe>
+  ) : (
+    <div class="integration-slot">
+      <p>Pools generally open Memorial Day weekend and close for the season on Labor Day. For today's status call <a href={site.phoneHref}>{site.phone}</a> or check the My MCA app.</p>
+      <p><a href="/pools/aquatic-facilities">Aquatic Facilities and pool hours</a> · <a href="/aquatic-holidays-mca">Aquatic Updates</a></p>
+    </div>
+  )}
+</Page>

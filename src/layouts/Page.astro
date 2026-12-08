@@ -1,0 +1,39 @@
+---
+import Base from './Base.astro';
+import { sectionFor } from '../config/site';
+interface Props { title: string; description?: string; lead?: string; heroImage?: string; draft?: boolean; sidebar?: boolean }
+const { title, description, lead, heroImage, draft = false, sidebar = true } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const section = sectionFor(path);
+const showDraftNote = draft && (import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFT_NOTES === 'true');
+---
+<Base title={title} description={description ?? lead}>
+  <section class:list={['page-hero', { 'has-image': heroImage }]} style={heroImage ? `background-image:url('${heroImage}')` : undefined}>
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        {section && section.href !== path && (<><span aria-hidden="true">/</span><a href={section.href}>{section.label}</a></>)}
+      </nav>
+      <h1>{title}</h1>
+      {lead && <p>{lead}</p>}
+    </div>
+  </section>
+  <div class:list={['container page-body', { 'no-side': !section || !sidebar }]}>
+    {section && sidebar && (
+      <aside class="side-nav" aria-label={`${section.label} pages`}>
+        <h2>{section.label}</h2>
+        <ul>
+          {section.items.map((i) => (
+            <li><a href={i.href} class={i.external ? 'ext' : undefined} target={i.external ? '_blank' : undefined} rel={i.external ? 'noopener' : undefined} aria-current={!i.external && i.href === path ? 'page' : undefined}>{i.label}</a></li>
+          ))}
+        </ul>
+      </aside>
+    )}
+    <article class="prose" data-pagefind-body>
+      {showDraftNote && (
+        <p class="notice">Draft: this page's full text still needs to be copied over from the current site (<a href={`https://www.mca80238.com${path}`} target="_blank" rel="noopener">view current page</a>).</p>
+      )}
+      <slot />
+    </article>
+  </div>
+</Base>

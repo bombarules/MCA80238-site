@@ -1,0 +1,65 @@
+---
+import { nav, utilityLinks, site, sectionFor } from '../config/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = sectionFor(path);
+---
+<div class="utility">
+  <div class="container">
+    <span>Call <a href={site.phoneHref}>{site.phone}</a> · {site.phoneHours}</span>
+    <nav aria-label="Quick links">
+      <ul>
+        {utilityLinks.map((l) => (
+          <li>
+            <a href={l.href} class={l.external ? 'ext' : undefined} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <span class="brand-mark" aria-hidden="true">MCA</span>
+      <span class="brand-text"><strong>Central Park</strong><span>Master Community Association</span></span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="menu">
+        {nav.map((s) => (
+          <li class={current?.label === s.label ? 'active' : undefined}>
+            <a href={s.href} aria-haspopup="true">{s.label}</a>
+            <ul class="dropdown">
+              {s.items.map((i) => (
+                <li>
+                  <a href={i.href} class={i.external ? 'ext' : undefined} target={i.external ? '_blank' : undefined} rel={i.external ? 'noopener' : undefined} aria-current={!i.external && i.href === path ? 'page' : undefined}>{i.label}</a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="panel">
+          {nav.map((s) => (
+            <details open={current?.label === s.label}>
+              <summary>{s.label}</summary>
+              <ul>
+                {s.items.map((i) => (
+                  <li><a href={i.href} class={i.external ? 'ext' : undefined} target={i.external ? '_blank' : undefined} rel={i.external ? 'noopener' : undefined}>{i.label}</a></li>
+                ))}
+              </ul>
+            </details>
+          ))}
+          <ul style="margin-top:1rem">
+            {utilityLinks.map((l) => (
+              <li><a href={l.href} class={l.external ? 'ext' : undefined}>{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>

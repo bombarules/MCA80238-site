@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/cart", "destination": "/", "permanent": false },
+    { "source": "/mca-calendar/:path+", "destination": "/mca-calendar", "permanent": false }
+  ]
+}

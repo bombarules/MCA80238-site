@@ -1,0 +1,39 @@
+---
+import { site, footerLinks, utilityLinks } from '../config/site';
+import NewsletterSignup from './integrations/NewsletterSignup.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h2>About the MCA</h2>
+      <p>{site.mission}</p>
+      <p><a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a> · <a href={site.social.instagram} target="_blank" rel="noopener">Instagram @mca80238</a></p>
+    </div>
+    <div>
+      <h2>MCA Information</h2>
+      <ul>{footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Contact Us</h2>
+      <ul>
+        <li>Phone: <a href={site.phoneHref}>{site.phone}</a></li>
+        <li>Phone hours: {site.phoneHours}</li>
+        <li>Fax: {site.fax}</li>
+        <li><a href={site.mapsUrl} target="_blank" rel="noopener">{site.address}</a></li>
+        <li>{site.addressNote}</li>
+        <li><a href="/mca-info/contact-information">Email us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Subscribe</h2>
+      <NewsletterSignup />
+      <h2 style="margin-top:1.5rem">Get the My MCA app</h2>
+      <p><a href={site.app.apple} target="_blank" rel="noopener">App Store</a> · <a href={site.app.google} target="_blank" rel="noopener">Google Play</a></p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>Copyright © {year} {site.legalName}.</span>
+    <span><a href="/privacy-terms">Privacy &amp; Terms</a></span>
+  </div>
+</footer>

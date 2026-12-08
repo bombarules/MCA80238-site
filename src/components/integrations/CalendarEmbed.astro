@@ -1,0 +1,15 @@
+---
+// Community calendar slot. Set PUBLIC_CALENDAR_EMBED_URL to any embeddable calendar
+// (Google Calendar, ActiveNet, Tripleseat public calendar, Localist, etc.).
+import { integrations } from '../../config/integrations';
+import { ACTIVENET_URL } from '../../config/site';
+interface Props { height?: number }
+const { height = 760 } = Astro.props;
+---
+{integrations.calendarEmbedUrl ? (
+  <iframe class="embed" src={integrations.calendarEmbedUrl} title="MCA community calendar" style={`height:${height}px`} loading="lazy"></iframe>
+) : (
+  <div class="integration-slot">
+    <p><strong>Calendar coming soon.</strong> In the meantime, see programs and register on <a href={ACTIVENET_URL} target="_blank" rel="noopener">My ActiveNet</a> or call the front desk.</p>
+  </div>
+)}

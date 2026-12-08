@@ -1,0 +1,9 @@
+---
+// Microsoft Bookings (or any scheduler) link, e.g. Cube walkthroughs. Set PUBLIC_BOOKINGS_URL.
+import { integrations } from '../../config/integrations';
+interface Props { label?: string }
+const { label = 'Schedule a walkthrough' } = Astro.props;
+---
+{integrations.bookingsUrl && (
+  <a class="btn btn-green" href={integrations.bookingsUrl} target="_blank" rel="noopener">{label}</a>
+)}

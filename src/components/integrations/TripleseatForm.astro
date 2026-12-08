@@ -1,0 +1,24 @@
+---
+// Tripleseat lead form slot (event and venue inquiries).
+// Set PUBLIC_TRIPLESEAT_EMBED_SRC to the script src from your Tripleseat embed code and the
+// form appears inline. Or set PUBLIC_TRIPLESEAT_FORM_URL to show a button to the hosted form.
+// With neither set, visitors get the phone number and contact page.
+import { integrations } from '../../config/integrations';
+import { site } from '../../config/site';
+interface Props { heading?: string; intro?: string }
+const { heading = 'Request a quote', intro } = Astro.props;
+const { tripleseatEmbedSrc, tripleseatFormUrl } = integrations;
+---
+<section class="card" id="request" aria-labelledby="ts-heading">
+  <h2 id="ts-heading" style="margin-top:0">{heading}</h2>
+  {intro && <p>{intro}</p>}
+  {tripleseatEmbedSrc ? (
+    <div class="tripleseat-embed">
+      <script is:inline src={tripleseatEmbedSrc}></script>
+    </div>
+  ) : tripleseatFormUrl ? (
+    <a class="btn btn-primary" href={tripleseatFormUrl} target="_blank" rel="noopener">Start your request</a>
+  ) : (
+    <p>Call us at <a href={site.phoneHref}>{site.phone}</a> ({site.phoneHours}) or <a href="/mca-info/contact-information">send us a message</a>.</p>
+  )}
+</section>

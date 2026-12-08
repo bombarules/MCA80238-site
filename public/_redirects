@@ -1,0 +1,6 @@
+# Netlify redirects. Keeps old Squarespace links working.
+/home                 /                     301
+/cart                 /                     302
+/mca-calendar/*       /mca-calendar         302
+# Older news posts not yet copied over (see MIGRATION.md). Remove each line once its post exists.
+/neighborhood-news/*  /neighborhood-news    302
