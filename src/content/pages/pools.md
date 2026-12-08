@@ -1,6 +1,7 @@
 ---
 title: "Pools"
 lead: "Seven outdoor pools, open to the public and staffed by certified lifeguards."
+poolDirectory: true
 ---
 
 The MCA operates and maintains seven outdoor pools. Each pool has its own schedule and programs, balancing program needs with plenty of open swim.
@@ -19,3 +20,5 @@ Pools generally open Memorial Day weekend and close for the season on Labor Day.
 
 ## Get the My MCA app
 Pool updates in your pocket: [App Store](https://apps.apple.com/us/app/my-mca/id1556365411) · [Google Play](https://play.google.com/store/apps/details?id=com.captivate.mymca)
+
+## Our seven pools

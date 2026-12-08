@@ -1,0 +1,29 @@
+---
+// Photo directory of the MCA pools. Pools come from src/content/facilities (type: Pool),
+// sorted by `order`. Add or change a pool there and this updates everywhere.
+import { getCollection } from 'astro:content';
+interface Props { showMap?: boolean; compact?: boolean }
+const { showMap = true, compact = false } = Astro.props;
+const pools = (await getCollection('facilities', (f) => f.data.type === 'Pool'))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const maps = (a: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a + ', Denver, CO 80238')}`;
+---
+<div class:list={['pool-dir', { compact }]}>
+  {pools.map((p) => (
+    <article class="pool-card">
+      <a href={`/facilities/${p.id}`} class="pool-photo">
+        {p.data.image && <img src={p.data.image} alt={`Aerial view of ${p.data.title}`} loading="lazy" width="300" height="225" />}
+      </a>
+      <div class="pool-info">
+        <h3><a href={`/facilities/${p.id}`}>{p.data.title}</a></h3>
+        {p.data.address && !compact && <p><a href={maps(p.data.address)} target="_blank" rel="noopener">{p.data.address}</a></p>}
+      </div>
+    </article>
+  ))}
+</div>
+{showMap && (
+  <figure class="pool-map">
+    <img src="/images/pools/pool-map.jpg" alt="Map of the seven MCA pool locations across Central Park, Denver" loading="lazy" width="1666" height="934" />
+    <figcaption>MCA pool locations. Tap any address above for directions.</figcaption>
+  </figure>
+)}

@@ -157,7 +157,12 @@ export const sponsors: { name: string; href: string }[] = [
 /** Which top-level section a path belongs to, for highlighting the menu and breadcrumbs. */
 export function sectionFor(path: string): NavSection | undefined {
   const p = path.replace(/\/$/, '') || '/';
-  return nav.find((s) => s.href === p || s.items.some((i) => !i.external && i.href === p));
+  const hit = nav.find((s) => s.href === p || s.items.some((i) => !i.external && i.href === p));
+  if (hit) return hit;
+  // Individual pool pages belong under Pools; other facility pages under Parks.
+  if (/^\/facilities\/.+-pool$/.test(p)) return nav.find((s) => s.href === '/pools');
+  if (p.startsWith('/facilities/')) return nav.find((s) => s.href === '/parks');
+  return undefined;
 }
 
 /** The current page's path without the deploy sub-folder (e.g. "/MCA80238-site/parks/" -> "/parks"). */

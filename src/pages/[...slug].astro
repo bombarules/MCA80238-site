@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import TripleseatForm from '../components/integrations/TripleseatForm.astro';
 import BookingButton from '../components/integrations/BookingButton.astro';
+import PoolDirectory from '../components/PoolDirectory.astro';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -14,6 +15,7 @@ const d = entry.data;
 ---
 <Page title={d.title} lead={d.lead} description={d.description} heroImage={d.heroImage} draft={d.draft} sidebar={d.sidebar}>
   <Content />
+  {d.poolDirectory && <PoolDirectory />}
   {d.bookings && <div class="btn-row"><BookingButton /></div>}
   {d.tripleseat && <div style="margin-top:2rem"><TripleseatForm /></div>}
 </Page>

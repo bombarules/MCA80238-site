@@ -1,8 +1,17 @@
 ---
 title: "Jet Stream Pool"
 type: "Pool"
+address: "3574 Alton Street"
+image: "/images/pools/jet-stream-pool.jpg"
+order: 4
 reservable: false
-draft: true
+summary: "One of the MCA's seven outdoor pools, open to the public and staffed by certified lifeguards."
 ---
 
-_Details for this facility are being copied over from the current site._
+Every MCA pool has bathrooms, showers, changing areas, barbecues and picnic areas. Pools generally open Memorial Day weekend and close for the season on Labor Day.
+
+<div class="btn-row"><a class="btn btn-primary" href="/pool-status">Check pool status</a><a class="btn btn-blue" href="/pools/aquatic-centers/entry-fees">Entry fees</a></div>
+
+- [Pool hours and all pools](/pools/aquatic-facilities)
+- [Resident Membership - Active Pass](/pools/resident-membership-cards)
+- [Center Rules (PDF)](https://www.mca80238.com/s/PoolRuleswithsidelogo.pdf)

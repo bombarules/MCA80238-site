@@ -245,3 +245,27 @@ p { margin: 0 0 1em; }
 .pools-feature .grid { grid-template-columns: repeat(3, minmax(0, 20rem)); }
 @media (max-width: 760px) { .pools-feature .grid { grid-template-columns: repeat(2, 1fr); } }
 .sponsors { justify-content: center; }
+
+/* ---------- Pool directory ---------- */
+.pool-dir { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 17rem)); justify-content: center; margin: 1.5rem 0; text-align: center; }
+.pool-dir.compact { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 11rem)); gap: 1rem; }
+.pool-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.15s, box-shadow 0.15s; }
+.pool-card:hover { transform: translateY(-3px); }
+.pool-photo { display: block; aspect-ratio: 4 / 3; background: var(--sky-100); overflow: hidden; }
+.pool-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pool-info { padding: 0.8rem 0.9rem 1rem; border-top: 4px solid var(--aqua-400); }
+.pool-info h3 { margin: 0 0 0.2rem; font-size: 1.05rem; }
+.pool-info h3 a { color: var(--blue-900); text-decoration: none; }
+.pool-info h3 a:hover { text-decoration: underline; }
+.pool-info p { margin: 0; font-size: 0.92rem; }
+.compact .pool-info { padding: 0.6rem; }
+.compact .pool-info h3 { font-size: 0.95rem; }
+.pool-map { margin: 2rem auto 0; max-width: 60rem; }
+.pool-map img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.pool-map figcaption { font-size: 0.9rem; color: var(--ink-600); margin-top: 0.6rem; text-align: center; }
+.facility-photo { width: 100%; max-width: 30rem; margin: 0 auto 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+.pool-dir { display: flex; flex-wrap: wrap; justify-content: center; }
+.pool-dir .pool-card { flex: 0 1 14.5rem; }
+.pool-dir.compact { gap: 0.85rem; }
+.pool-dir.compact .pool-card { flex: 0 1 9.6rem; }
+@media (max-width: 520px) { .pool-dir .pool-card, .pool-dir.compact .pool-card { flex-basis: calc(50% - 0.5rem); } }

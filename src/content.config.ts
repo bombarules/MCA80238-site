@@ -14,6 +14,7 @@ const pages = defineCollection({
     sidebar: z.boolean().default(true),
     tripleseat: z.boolean().default(false), // show the Tripleseat request form at the bottom
     bookings: z.boolean().default(false), // show the walkthrough booking button
+    poolDirectory: z.boolean().default(false), // show the photo directory of all pools and the pool map
   }),
 });
 
@@ -36,6 +37,8 @@ const facilities = defineCollection({
     type: z.enum(['Pool', 'Venue', 'Park', 'Pocket Park', 'Sports Field', 'Plaza', 'Parkway', 'Garden', 'Dog Park', 'Amphitheater']),
     summary: z.string().optional(),
     address: z.string().optional(),
+    image: z.string().optional(), // photo in public/, e.g. /images/pools/maverick-pool.jpg
+    order: z.number().optional(), // sort order in directories
     reservable: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
