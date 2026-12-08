@@ -40,3 +40,6 @@ ActiveNet (registrations) and Enumerate (assessments) stay linked exactly as tod
 
 ## Deploy
 Netlify: connect this repo; `netlify.toml` is ready. Vercel: import the repo; `vercel.json` is ready. Point www.mca80238.com at it only when the content is fully copied over.
+
+## The Cube booking pages
+`public/the-cube-booking/` holds The Cube's own booking app: `index.html` (public: open dates, price estimate, request form) and `manager.html` (staff sign-in, noindex). They run in preview mode, saving nothing, until the Supabase Project URL and publishable key are pasted into `public/the-cube-booking/config.js`. Both values are designed to be public; data is protected by the database rules. The Cube page links to it with "Check open dates & book online".

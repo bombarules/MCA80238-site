@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cube</title>
+<meta name="description" content="Check open dates, see prices and request The Cube event space for parties, meetings, receptions and community events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* VOICE everyday and welcoming: a neighbour booking a room should finish in three minutes without calling anyone
+   IDEA the venue's own rental sheet: facts, a month of open days, the price worked out as you go
+   PICTURE the month calendar with open, booked and closed days, then that day's 7 AM to 11 PM strip with your time on it
+   COLOUR the association website: navy bands, blue gradient hero, pale blue ground, link blue for chosen, gold button
+   TYPE Source Serif headings, Inter text, centred headings
+   LAYOUT laptop: form column left, sticky price card right; phone: one column, price bar fixed at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0b1a2c);--ink:light-dark(#0f2a47,#e4ecf5);--mute:light-dark(#4f6378,#9fb2c6);--panel:light-dark(#fbfdff,#12253b);--line:light-dark(#d5e1ee,#24405e);--soft:light-dark(#e6eef8,#0f2034);--acc:light-dark(#1565c0,#5aa7ee);--acc2:light-dark(#e1edfa,#173455);--busy:light-dark(#b8c7d8,#36506d);--err:light-dark(#a3332a,#f08c80);--errbg:light-dark(#f8e3e0,#3a2124);--gold:#f6b93b;--navy:#0b2545}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{background:radial-gradient(120% 140% at 100% 30%,#1a86cf 0%,#0f4f8f 45%,#0b2545 100%);color:#fff;text-align:center;padding:40px 0 34px}
+.hero h1{font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.hero p{margin:10px auto 0;max-width:40em;opacity:.85}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:22px;font-size:15px}
+.facts b{display:block;font-size:22px}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px;text-align:center}
+.sub{color:var(--mute);text-align:center;margin:0 0 18px}
+.photos{padding:28px 0 6px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip figure{flex:0 0 min(78vw,340px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+.strip figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:4px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start;padding:28px 0 60px}
+@media(max-width:880px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px clamp(16px,3vw,28px);margin-bottom:18px}
+/* calendar */
+.calhead{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}
+.calhead b{font-size:20px;min-width:9em;text-align:center}
+.nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:22px}
+.nav:disabled{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dow{text-align:center;font-size:13px;color:var(--mute);padding-bottom:2px}
+.day{aspect-ratio:1/1;max-height:72px;border-radius:8px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;align-content:center;gap:2px;font-weight:700;font-size:17px;padding:0}
+.day small{font-weight:500;font-size:11px;color:var(--mute);line-height:1}
+.day.some small{color:var(--acc)}
+.day:hover:not(:disabled){border-color:var(--acc)}
+.day:disabled{background:transparent;color:var(--mute);font-weight:400;cursor:default;border-color:transparent}
+.day.closed:disabled{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px);border-color:var(--line)}
+.day.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.day.sel small{color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:14px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* day strip */
+.dayview{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.dayview h3{margin:0 0 10px;font-size:19px;text-align:center}
+.bar{position:relative;height:46px;border-radius:8px;background:var(--acc2);overflow:hidden}
+.bar .b{position:absolute;top:0;bottom:0;background:var(--busy);display:grid;place-items:center;font-size:12px;color:var(--ink)}
+.bar .me{position:absolute;top:6px;bottom:6px;border-radius:6px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.f{display:grid;gap:5px;margin-bottom:14px}
+.f label,.f legend{font-weight:600;font-size:15px;padding:0}
+.f input,.f select,.f textarea{min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 12px;font-size:17px;width:100%}
+.f textarea{min-height:90px;resize:vertical}
+.f .hint{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:520px){.two,.times{grid-template-columns:1fr}}
+fieldset{border:0;margin:0;padding:0}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.choice{grid-template-columns:1fr}}
+.choice label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;font-weight:500;font-size:15px;line-height:1.35}
+.choice label b{display:block;font-size:16px}
+.choice input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--acc)}
+.choice label:has(input:checked){border-color:var(--acc);background:var(--acc2)}
+.setups{grid-template-columns:repeat(2,1fr)}
+.problems{display:grid;gap:6px;margin:4px 0 12px}
+.problems div{background:var(--errbg);color:var(--err);border-radius:8px;padding:8px 12px;font-size:15px;font-weight:600}
+.btn{min-height:52px;border-radius:999px;border:0;background:var(--gold);color:var(--navy);font-weight:700;font-size:18px;padding:0 24px;width:100%}
+.btn:disabled{opacity:.6}
+.btn.alt{background:transparent;color:var(--ink);border-radius:999px;border:1px solid var(--line);font-size:16px;min-height:44px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* price */
+.price{position:sticky;top:16px}
+.price h2{font-size:20px}
+.total{font-size:44px;font-weight:800;text-align:center;line-height:1;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.ql{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:15px;margin-top:14px}
+.ql span:nth-child(even){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ql .t{font-weight:700;border-top:1px solid var(--line);padding-top:6px}
+.small{font-size:14px;color:var(--mute);text-align:center;margin:12px 0 0}
+.mbar{display:none}
+@media(max-width:880px){.price{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;z-index:5;font-size:15px}.mbar b{font-size:22px}body{padding-bottom:70px}}
+/* rates */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:13px;color:var(--ink);font-weight:700;background:var(--acc2)}
+.scroll{overflow-x:auto}
+ul.pol{margin:12px 0 0;padding-left:20px;font-size:15px}
+ul.pol li{margin:4px 0}
+.done{text-align:center}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:34px;margin:0 auto 12px}
+footer{background:var(--navy);color:#e4ecf5;text-align:center;padding:26px 16px;font-size:15px}
+footer a{color:inherit}
+.demo{background:var(--navy);color:#e4ecf5;text-align:center;font-size:14px;padding:8px 16px}
+[hidden]{display:none!important}
+h1,h2,.lcard h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:-.01em}
+
+@media(prefers-reduced-motion:no-preference){.bar .me{transition:left .2s,width .2s}}
+</style>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Preview mode: requests aren't sent anywhere yet.</div>
+<section class="hero">
+  <div class="wrap">
+    <h1>The Cube</h1>
+    <p>An event space for birthdays, receptions, meetings and community gatherings. Pick a date, see the price, and send your request in a few minutes.</p>
+    <div class="facts"><span><b>3,000 sq ft</b>event hall</span><span><b>1,500 sq ft</b>lobby</span><span><b>Up to 275</b>guests</span><span><b>Stage + A/V</b>projector, sound</span><span><b>7 AM – 11 PM</b>rental hours</span></div>
+  </div>
+</section>
+
+<section class="photos wrap" id="photoSec" hidden>
+  <h2>Take a look inside</h2>
+  <div class="strip" id="strip" tabindex="0" aria-label="Photos of The Cube"></div>
+</section>
+
+<div class="wrap layout" id="layout">
+  <main>
+    <form id="form" novalidate>
+      <div class="card">
+        <h2>Choose a date</h2>
+        <p class="sub">Grey striped days are closed. Days marked “some booked” still have open times.</p>
+        <div class="calhead"><button type="button" class="nav" id="mPrev" aria-label="Previous month">‹</button><b id="mLabel"></b><button type="button" class="nav" id="mNext" aria-label="Next month">›</button></div>
+        <div class="cal" id="cal" role="grid" aria-label="Choose a date"></div>
+        <div class="key"><span><i style="background:var(--panel);border:1px solid var(--line)"></i>Open</span><span><i style="background:var(--acc2)"></i>Some times booked</span><span><i style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px)"></i>Closed</span></div>
+        <div class="dayview" id="dayview" hidden>
+          <h3 id="dvTitle"></h3>
+          <div class="bar" id="bar" aria-hidden="true"></div>
+          <div class="ticks"><span>7 AM</span><span>11 AM</span><span>3 PM</span><span>7 PM</span><span>11 PM</span></div>
+          <div class="times">
+            <div class="f"><label for="start">Start time</label><select id="start"></select></div>
+            <div class="f"><label for="end">End time</label><select id="end"></select></div>
+          </div>
+          <p class="small" style="text-align:left;margin:0">Include your set-up and clean-up time. The minimum rental is 2 hours.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>About your event</h2>
+        <p class="sub">This helps us set up the room for you.</p>
+        <fieldset class="f"><legend>Are you a community resident?</legend>
+          <div class="choice">
+            <label><input type="radio" name="rate" value="res" checked><span><b>Yes, resident</b>or a community non-profit</span></label>
+            <label><input type="radio" name="rate" value="corp"><span><b>No</b>non-resident or company</span></label>
+          </div>
+        </fieldset>
+        <div class="f"><label for="title">Name of your event</label><input id="title" maxlength="200" placeholder="e.g. Sam's 40th birthday"></div>
+        <div class="two">
+          <div class="f"><label for="kind">Type of event</label><select id="kind"><option>Private party</option><option>Wedding / reception</option><option>Meeting / workshop</option><option>Performance / recital</option><option>Community event</option><option>Fundraiser</option><option>Other</option></select></div>
+          <div class="f"><label for="guests">How many guests?</label><input id="guests" type="number" inputmode="numeric" min="1" max="275" placeholder="e.g. 60"></div>
+        </div>
+        <fieldset class="f"><legend>Room setup</legend>
+          <div class="choice setups" id="setups">
+            <label><input type="radio" name="setup" value="banquet" checked><span><b>Round tables</b>up to 160 seated</span></label>
+            <label><input type="radio" name="setup" value="theaterT"><span><b>Rows with tables</b>up to 175</span></label>
+            <label><input type="radio" name="setup" value="theater"><span><b>Rows of chairs</b>up to 220</span></label>
+            <label><input type="radio" name="setup" value="cocktail"><span><b>Standing</b>up to 275</span></label>
+          </div>
+        </fieldset>
+        <div class="f"><label for="linens">Table linens (optional, $10 each)</label><input id="linens" type="number" inputmode="numeric" min="0" max="60" value="0"></div>
+      </div>
+
+      <div class="card">
+        <h2>Your details</h2>
+        <p class="sub">We'll use these to confirm your booking.</p>
+        <div class="two">
+          <div class="f"><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="120"></div>
+          <div class="f"><label for="org">Group or company <span class="hint">(optional)</span></label><input id="org" autocomplete="organization" maxlength="120"></div>
+          <div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="200"></div>
+          <div class="f"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        </div>
+        <div class="f"><label for="notes">Anything else? <span class="hint">(optional)</span></label><textarea id="notes" maxlength="2000" placeholder="Catering, stage, projector, decorations, questions"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+        <div class="problems" id="problems" aria-live="polite"></div>
+        <button class="btn" id="send" type="submit">Send my request</button>
+        <p class="small">Sending a request doesn't book the room yet. A Cube manager will contact you to confirm, and your date is held once the $500 refundable deposit is paid.</p>
+      </div>
+    </form>
+
+    <div class="card done" id="done" hidden>
+      <div class="tick">✓</div>
+      <h2>Request sent</h2>
+      <p id="doneTxt"></p>
+      <p class="small">Questions? Call 303.388.0724, Monday to Friday, 10 AM to 4 PM.</p>
+      <button class="btn alt" id="again" type="button">Request another date</button>
+    </div>
+
+    <div class="card">
+      <h2>Rates</h2>
+      <p class="sub">Prices per hour. Partial hours are charged as a full hour.</p>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th>Mon–Thu</th><th>Fri–Sun before 3 PM</th><th>Fri–Sun after 3 PM</th></tr></thead>
+        <tbody><tr><td>Resident or community non-profit</td><td>$200</td><td>$250</td><td>$300</td></tr><tr><td>Non-resident or company</td><td>$250</td><td>$300</td><td>$350</td></tr></tbody>
+      </table></div>
+      <ul class="pol">
+        <li>2-hour minimum for every rental.</li>
+        <li>$100 service fee and a $500 refundable damage deposit.</li>
+        <li>Table linens are $10 each. Large decorations or room changes may add a $150 fee.</li>
+        <li>You can be in the building only during the hours you rent.</li>
+        <li>Closed for rentals Dec 21 – Jan 15, Thanksgiving and the day after, MLK Day, Presidents Day, Easter weekend, Memorial Day, Juneteenth, July 4 and Labor Day.</li>
+      </ul>
+    </div>
+  </main>
+
+  <aside class="card price" id="priceCard">
+    <h2>Your estimate</h2>
+    <div class="total" id="total">–</div>
+    <p class="small" id="when" style="margin-top:0">Pick a date and time</p>
+    <div class="ql" id="lines"></div>
+    <p class="small">The final price is confirmed by a Cube manager.</p>
+  </aside>
+</div>
+<div class="mbar" id="mbar"><span>Estimate</span><b id="mTotal">–</b></div>
+
+<footer>The Cube · 8371 Northfield Blvd, Denver, CO 80238 · 303.388.0724 (Mon–Fri, 10 AM – 4 PM)<br><a href="manager.html">Manager sign-in</a></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OPEN=420,CLOSE=1380;
+const CAP={banquet:160,theater:220,theaterT:175,cocktail:275};
+const RATES={res:[200,250,300],corp:[250,300,350]};
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const mins=t=>{const[h,m]=String(t).split(':').map(Number);return h*60+m};
+const hhmm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const fmtT=m=>{const h=Math.floor(m/60),mm=m%60,ap=h>=12&&h<24?'PM':'AM',h12=((h+11)%12)+1;return h12+(mm?':'+pad(mm):'')+' '+ap};
+const money=n=>'$'+n.toLocaleString('en-US');
+/* closures */
+const nth=(y,m,dow,n)=>{const f=new Date(y,m,1);return new Date(y,m,1+((dow-f.getDay()+7)%7)+(n-1)*7)};
+const lastMon=(y,m)=>{const l=new Date(y,m+1,0);return addD(l,-((l.getDay()+6)%7))};
+const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)};
+const cc={};
+function closures(y){if(cc[y])return cc[y];const c={},put=(d,n)=>c[ymd(d)]=n;
+  const tg=nth(y,10,4,4);put(tg,'Thanksgiving');put(addD(tg,1),'Day after Thanksgiving');
+  for(let d=new Date(y,11,21);d.getFullYear()===y;d=addD(d,1))put(d,'Winter closure');
+  for(let d=new Date(y,0,1);d<=new Date(y,0,15);d=addD(d,1))put(d,'Winter closure');
+  put(nth(y,0,1,3),'MLK Day');put(nth(y,1,1,3),'Presidents Day');const e=easter(y);put(addD(e,-1),'Easter weekend');put(e,'Easter weekend');
+  put(lastMon(y,4),'Memorial Day');put(new Date(y,5,19),'Juneteenth');put(new Date(y,6,4),'July 4th');put(nth(y,8,1,1),'Labor Day');return cc[y]=c}
+const closedOn=s=>closures(+s.slice(0,4))[s]||'';
+
+/* data */
+const CFG=window.CUBE_CONFIG||{};
+const live=!!(CFG.supabaseUrl&&CFG.supabaseKey&&!/YOUR-/.test(CFG.supabaseUrl+CFG.supabaseKey)&&window.supabase);
+const sb=live?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey):null;
+const DEMO_BUSY=[['2026-12-09','18:00','21:00'],['2026-12-10','09:00','12:00'],['2026-12-11','17:00','22:00'],['2026-12-12','10:00','14:00'],['2026-12-12','16:00','23:00'],['2026-12-15','18:30','20:30'],['2026-12-18','15:00','19:00'],['2027-01-23','16:00','22:00']];
+let busy={},loaded={};
+async function loadBusy(first){
+  const from=ymd(first),to=ymd(new Date(first.getFullYear(),first.getMonth()+1,0));if(loaded[from])return;loaded[from]=1;
+  let rows=[];
+  if(live){const{data,error}=await sb.rpc('public_busy',{d_from:from,d_to:to});if(!error)rows=data.map(r=>[r.date,String(r.start_time).slice(0,5),String(r.end_time).slice(0,5)]);else loaded[from]=0}
+  else rows=DEMO_BUSY.filter(r=>r[0]>=from&&r[0]<=to);
+  for(const[d,s,e]of rows)(busy[d]=busy[d]||[]).push([mins(s),mins(e)]);
+}
+async function loadPhotos(){
+  if(!live)return;const{data}=await sb.from('photos').select('path,caption').order('sort');if(!data?.length)return;
+  $('strip').innerHTML=data.map(p=>'<figure><img loading="lazy" src="'+esc(sb.storage.from('photos').getPublicUrl(p.path).data.publicUrl)+'" alt="'+esc(p.caption||'The Cube')+'">'+(p.caption?'<figcaption>'+esc(p.caption)+'</figcaption>':'')+'</figure>').join('');
+  $('photoSec').hidden=false;
+}
+
+/* state */
+const today=new Date();today.setHours(0,0,0,0);
+const lastDay=addD(today,365);
+let month=new Date(today.getFullYear(),today.getMonth(),1),sel='';
+const val=n=>document.querySelector('input[name="'+n+'"]:checked')?.value;
+
+function renderCal(){
+  $('mLabel').textContent=MON[month.getMonth()]+' '+month.getFullYear();
+  $('mPrev').disabled=month<=new Date(today.getFullYear(),today.getMonth(),1);
+  $('mNext').disabled=new Date(month.getFullYear(),month.getMonth()+1,1)>lastDay;
+  let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="dow">'+d+'</div>').join('');
+  const lead=(month.getDay()+6)%7;for(let i=0;i<lead;i++)h+='<div></div>';
+  const n=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
+  for(let i=1;i<=n;i++){const d=new Date(month.getFullYear(),month.getMonth(),i),s=ymd(d),cl=closedOn(s),past=d<today||d>lastDay,b=busy[s]?.length;
+    const lbl=DAYS[d.getDay()]+' '+MON[d.getMonth()]+' '+i+(cl?', closed':past?', not available':b?', some times booked':', open');
+    h+='<button type="button" class="day'+(cl?' closed':'')+(b&&!cl&&!past?' some':'')+(s===sel?' sel':'')+'" data-d="'+s+'"'+(cl||past?' disabled':'')+' aria-label="'+lbl+'"'+(s===sel?' aria-pressed="true"':'')+'>'+i+(cl&&!past?'<small>Closed</small>':b&&!past?'<small>Some booked</small>':'')+'</button>'}
+  $('cal').innerHTML=h;
+}
+async function showMonth(){renderCal();await loadBusy(month);renderCal()}
+function freeAt(s,e){return !(busy[sel]||[]).some(([bs,be])=>s<be&&bs<e)}
+function fillTimes(){
+  const st=$('start'),en=$('end'),cs=st.value,ce=en.value;
+  let o='<option value="">Choose…</option>';for(let m=OPEN;m<=CLOSE-120;m+=30)o+='<option value="'+hhmm(m)+'"'+(freeAt(m,m+30)?'':' disabled')+'>'+fmtT(m)+(freeAt(m,m+30)?'':' (booked)')+'</option>';
+  st.innerHTML=o;if(cs&&st.querySelector('option[value="'+cs+'"]:not([disabled])'))st.value=cs;
+  const s=st.value?mins(st.value):null;
+  o='<option value="">Choose…</option>';if(s!=null)for(let m=s+120;m<=CLOSE;m+=30){const ok=freeAt(s,m);o+='<option value="'+hhmm(m)+'"'+(ok?'':' disabled')+'>'+fmtT(m)+' ('+((m-s)/60)+' hr)'+'</option>';if(!ok)break}
+  en.innerHTML=o;if(ce&&en.querySelector('option[value="'+ce+'"]:not([disabled])'))en.value=ce;
+}
+function renderDay(){
+  if(!sel){$('dayview').hidden=true;return}
+  $('dayview').hidden=false;const d=parse(sel);$('dvTitle').textContent=DAYS[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate();
+  const span=CLOSE-OPEN,pct=m=>((m-OPEN)/span*100)+'%';
+  let h=(busy[sel]||[]).map(([s,e])=>'<div class="b" style="left:'+pct(s)+';width:'+((e-s)/span*100)+'%">Booked</div>').join('');
+  const s=$('start').value,e=$('end').value;
+  if(s&&e)h+='<div class="me" style="left:'+pct(mins(s))+';width:'+((mins(e)-mins(s))/span*100)+'%">Your event</div>';
+  $('bar').innerHTML=h;
+}
+function quote(){
+  if(!sel||!$('start').value||!$('end').value)return null;
+  const s=mins($('start').value),e=mins($('end').value);if(e<=s)return null;
+  const hrs=Math.max(2,Math.ceil((e-s)/60)),dow=parse(sel).getDay(),R=RATES[val('rate')]||RATES.res,lines={};let rent=0;
+  for(let i=0;i<hrs;i++){const t=s+i*60,r=(dow>=1&&dow<=4)?R[0]:(t<900?R[1]:R[2]);rent+=r;lines[r]=(lines[r]||0)+1}
+  const lin=Math.max(0,Math.min(60,+$('linens').value||0))*10;return{hrs,rent,lines,lin,total:rent+100+lin};
+}
+function renderPrice(){
+  const q=quote();$('total').textContent=$('mTotal').textContent=q?money(q.total):'–';
+  if(!q){$('when').textContent='Pick a date and time';$('lines').innerHTML='';return}
+  const d=parse(sel);$('when').textContent=DAYS[d.getDay()].slice(0,3)+' '+MON[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+fmtT(mins($('start').value))+' – '+fmtT(mins($('end').value));
+  $('lines').innerHTML=Object.entries(q.lines).map(([r,n])=>'<span>'+n+' hr × '+money(+r)+'</span><span>'+money(n*r)+'</span>').join('')+'<span>Service fee</span><span>$100</span>'+(q.lin?'<span>Linens</span><span>'+money(q.lin)+'</span>':'')+'<span class="t">Rental total</span><span class="t">'+money(q.total)+'</span><span>Refundable deposit</span><span>$500</span>';
+}
+function refresh(){fillTimes();renderDay();renderPrice()}
+function problems(){
+  const p=[],g=+$('guests').value,em=$('email').value.trim();
+  if(!sel)p.push('Choose a date on the calendar.');else if(!$('start').value||!$('end').value)p.push('Choose a start and end time.');
+  if(!$('title').value.trim())p.push('Give your event a name.');
+  if(!g||g<1)p.push('Tell us roughly how many guests.');else if(g>CAP[val('setup')])p.push('That room setup holds up to '+CAP[val('setup')]+' guests. Choose another setup or fewer guests.');
+  if(!$('name').value.trim())p.push('Add your name.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))p.push('Add an email address we can reply to.');
+  if($('phone').value.replace(/\D/g,'').length<7)p.push('Add a phone number.');
+  return p;
+}
+
+/* events */
+$('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;sel=b.dataset.d;renderCal();refresh();$('start').focus({preventScroll:true});$('dayview').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})});
+$('mPrev').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);showMonth()};
+$('mNext').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);showMonth()};
+$('form').addEventListener('change',refresh);$('form').addEventListener('input',e=>{if(e.target.id==='linens')renderPrice();if($('problems').childElementCount)$('problems').innerHTML=''});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const p=problems();$('problems').innerHTML=p.map(t=>'<div>'+esc(t)+'</div>').join('');if(p.length){$('problems').scrollIntoView({block:'center'});return}
+  if($('website').value)return;
+  const req={title:$('title').value.trim(),kind:$('kind').value,rate:val('rate'),date:sel,start_time:$('start').value,end_time:$('end').value,setup:val('setup'),guests:+$('guests').value,name:$('name').value.trim(),org:$('org').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),linens:+$('linens').value||0,notes:$('notes').value.trim()};
+  $('send').disabled=true;$('send').textContent='Sending…';
+  try{
+    if(live){const{error}=await sb.rpc('submit_request',{req});if(error)throw error}
+    const d=parse(sel);
+    $('doneTxt').textContent='Thanks, '+req.name.split(' ')[0]+'. We got your request for '+DAYS[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate()+', '+fmtT(mins(req.start_time))+' to '+fmtT(mins(req.end_time))+'. A Cube manager will email '+req.email+' within two business days to confirm and arrange the deposit.';
+    $('form').hidden=true;$('done').hidden=false;$('done').scrollIntoView({block:'start'});
+  }catch(err){
+    const m=err?.message||'';
+    $('problems').innerHTML='<div>'+esc(/booked/i.test(m)?'Sorry, someone just booked part of that time. Please pick another time.':/too many/i.test(m)?'We already have several requests from this email today. Please call us instead.':'Something went wrong and your request was not sent. Please try again, or call 303.388.0724.')+'</div>';
+    if(/booked/i.test(m)){loaded={};busy={};await loadBusy(month);renderCal();refresh()}
+  }finally{$('send').disabled=false;$('send').textContent='Send my request'}
+});
+$('again').onclick=()=>{$('done').hidden=true;$('form').hidden=false;sel='';$('start').value='';$('end').value='';renderCal();refresh();$('form').scrollIntoView({block:'start'})};
+
+if(!live)$('demo').hidden=false;
+showMonth();refresh();loadPhotos();
+}
+</script>
+</body>
+</html>

@@ -16,10 +16,11 @@ const isCube = entry.id === 'the-cube';
   {d.image && <img class="facility-photo" src={d.image} alt={`Aerial view of ${d.title}`} width="300" height="225" />}
   <p><span class="tag">{d.type}</span></p>
   {d.address && <p><strong>Location:</strong> <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.address + ', Denver, CO 80238')}`} target="_blank" rel="noopener">{d.address}</a></p>}
+  {isCube && <div class="btn-row" style="margin:0 0 1.5rem"><a class="btn btn-primary" href="/the-cube-booking/">Check open dates &amp; book online</a></div>}
   <Content />
   {isCube ? (
     <>
-      <div class="btn-row"><a class="btn btn-primary" href="#request">Request a quote</a><BookingButton /></div>
+      <div class="btn-row"><a class="btn btn-primary" href="/the-cube-booking/">Check open dates &amp; book online</a><a class="btn btn-blue" href="#request">Request a quote</a><BookingButton /></div>
       <div style="margin-top:2rem"><TripleseatForm heading="Request a quote for The Cube" intro="Tell us your date, group size and event type and our events team will follow up." /></div>
     </>
   ) : d.reservable && (
