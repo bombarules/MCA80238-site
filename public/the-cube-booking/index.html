@@ -114,35 +114,11 @@ h1,h2,.lcard h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;lette
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="/site-header.css">
 </head>
 <body>
-<!-- Central Park MCA site header: links back to the main website -->
-<style>
-.mca-bar{background:#fff;border-bottom:1px solid #d6e4ee;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;position:sticky;top:0;z-index:60}
-.mca-bar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.mca-home{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0a2a47;min-width:0}
-.mca-mark{flex:none;width:42px;height:42px;border-radius:50%;background:#0d4f86;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:.02em}
-.mca-name{line-height:1.15}
-.mca-name strong{display:block;font-family:Georgia,'Source Serif 4',serif;font-size:19px}
-.mca-name span{display:block;font-size:12px;color:#44566a;letter-spacing:.04em;text-transform:uppercase}
-.mca-links{display:flex;gap:6px;flex:none}
-.mca-links a{font-size:15px;font-weight:600;color:#0d4f86;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid #d6e4ee;white-space:nowrap}
-.mca-links a:hover{background:#e2f1fb}
-@media(max-width:560px){.mca-name strong{font-size:17px}.mca-name span{font-size:10.5px}.mca-links .mca-cube{display:none}.mca-links a{padding:8px 10px}}
-@media print{.mca-bar{display:none}}
-</style>
-<header class="mca-bar">
-  <div class="mca-bar-in">
-    <a class="mca-home" href="/" aria-label="Central Park Master Community Association home">
-      <span class="mca-mark" aria-hidden="true">MCA</span>
-      <span class="mca-name"><strong>Central Park</strong><span>Master Community Association (MCA)</span></span>
-    </a>
-    <nav class="mca-links" aria-label="Site">
-      <a class="mca-cube" href="/facilities/the-cube">About The Cube</a>
-      <a href="/">Home</a>
-    </nav>
-  </div>
-</header>
+<!-- SITE-HEADER: filled in at build time with the main site header (integrations/base-path.mjs) -->
+<!-- /SITE-HEADER -->
 
 <div class="demo" id="demo" hidden>Preview mode: requests aren't sent anywhere yet.</div>
 <section class="hero">

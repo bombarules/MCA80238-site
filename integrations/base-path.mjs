@@ -13,6 +13,21 @@ async function* htmlFiles(dir) {
   }
 }
 
+// Static pages in public/ (The Cube booking app) get the exact same header as the rest of the site:
+// copy it from the built Cube page into their <!-- SITE-HEADER --> placeholder.
+async function injectSiteHeader(root) {
+  const src = await readFile(join(root, 'facilities/the-cube/index.html'), 'utf8');
+  const start = src.indexOf('<div class="utility">');
+  const end = src.indexOf('</header>', src.indexOf('<header class="site-header">')) + '</header>'.length;
+  if (start < 0 || end < start) throw new Error('site header not found in facilities/the-cube');
+  const header = src.slice(start, end);
+  const marker = /<!-- SITE-HEADER[^>]*-->[\s\S]*?<!-- \/SITE-HEADER -->/;
+  for await (const f of htmlFiles(root)) {
+    const html = await readFile(f, 'utf8');
+    if (marker.test(html)) await writeFile(f, html.replace(marker, `<!-- SITE-HEADER -->${header}<!-- /SITE-HEADER -->`));
+  }
+}
+
 export default function basePath() {
   let base = '/';
   return {
@@ -20,8 +35,9 @@ export default function basePath() {
     hooks: {
       'astro:config:done': ({ config }) => { base = config.base.replace(/\/$/, ''); },
       'astro:build:done': async ({ dir }) => {
-        if (!base) return;
         const root = fileURLToPath(dir);
+        await injectSiteHeader(root);
+        if (!base) return;
         const re = new RegExp(`(\\s(?:href|src|action)=["'])/(?!/)(?!${base.slice(1)}(?:/|["']))`, 'g');
         for await (const f of htmlFiles(root)) {
           const html = await readFile(f, 'utf8');
